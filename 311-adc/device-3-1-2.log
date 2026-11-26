@@ -1,0 +1,46 @@
+задание: 3.1.2
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: E66098F29B344239
+порт: COM14
+начало: 2026-11-26T17:00:23
+   0.000 --> 
+   0.500 --> help
+   0.500 <-- help
+   0.500 <-- help             list of commands
+   0.500 <-- info             device passport
+   0.500 <-- uptime           time since reset
+   0.500 <-- led_enable       turn led on
+   0.500 <-- led_disable      turn led off
+   0.500 <-- led_blink        blink led
+   0.500 <-- led_period       set blink period: led_period <period_ms>
+   0.500 <-- button           button state and press count
+   0.500 <-- pi_start         start pi calculation: pi_start [terms]
+   0.500 <-- pi               pi result or state
+   0.500 <-- profiling        stopwatch results
+   0.500 <-- profiling_reset  reset stopwatches
+   0.563 <-- get_voltage      voltage on GP26, ADC input 0
+   0.563 <-- get_temp         chip temperature, degrees Celsius
+   1.547 --> info
+   1.610 <-- info
+   1.610 <-- name: es-adc
+   1.610 <-- version: 1.0.0
+   1.610 <-- project: 311-adc
+   1.610 <-- repo: https://github.com/Nik6820/es-student
+   1.610 <-- board: pico
+   1.610 <-- serial: E66098F29B344239
+   1.610 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   1.610 <-- pico-sdk: 2.3.0
+   2.547 --> get_temp
+   2.610 <-- get_temp
+   2.610 <-- temp: 20.6 C
+   3.547 --> get_temp
+   3.610 <-- get_temp
+   3.610 <-- temp: 20.1 C
+   4.547 --> get_temp
+   4.610 <-- get_temp
+   4.610 <-- temp: 20.6 C
+   5.547 --> get_voltage
+   5.610 <-- get_voltage
+   5.610 <-- voltage: 0.592 V
+итог: отправлено кадров 7, принято строк 32

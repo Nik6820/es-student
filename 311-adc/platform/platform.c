@@ -9,6 +9,8 @@
 // вход АЦП: вывод GP26, канал 0
 #define ADC_PIN 26
 #define ADC_CHANNEL 0
+/* Встроенный датчик температуры — канал 4 */
+#define ADC_TEMP_CHANNEL 4
 
 // опорное напряжение АЦП на плате Pico и число уровней 12-разрядного кода
 #define ADC_VREF_V 3.3f
@@ -35,6 +37,7 @@ void platform_init(void)
 
     adc_init();
     adc_gpio_init(ADC_PIN);
+    adc_set_temp_sensor_enabled(true);
 }
 
 void platform_led_set(bool on)
@@ -56,4 +59,14 @@ float platform_voltage_read(void)
 {
     adc_select_input(ADC_CHANNEL);
     return adc_read() * ADC_VREF_V / ADC_LEVELS;
+}
+
+float platform_temp_read(void)
+{
+    adc_select_input(ADC_TEMP_CHANNEL);
+    uint16_t code = adc_read();
+    float voltage = code * ADC_VREF_V / ADC_LEVELS;
+
+    /* T = 27 - (U - 0.706) / 0.001721 */
+    return 27.0f - (voltage - 0.706f) / 0.001721f;
 }

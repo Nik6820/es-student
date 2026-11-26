@@ -16,3 +16,6 @@ bool platform_button_read(void);
 uint64_t platform_time_us(void);
 
 float platform_voltage_read(void);
+
+/* Температура кристалла по встроенному датчику, градусы Цельсия */
+float platform_temp_read(void);
