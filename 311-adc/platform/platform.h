@@ -19,3 +19,6 @@ float platform_voltage_read(void);
 
 /* Температура кристалла по встроенному датчику, градусы Цельсия */
 float platform_temp_read(void);
+
+/* 3,3 В на GP22 (on = true) или ноль — управление зарядом RC-цепи */
+void platform_charge_set(bool on);
