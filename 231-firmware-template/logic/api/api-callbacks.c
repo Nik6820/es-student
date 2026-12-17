@@ -200,7 +200,7 @@ static void cmd_info(const command_t *command)
     printf("board: %s\n",    info.board);
     printf("serial: %s\n",   info.serial);
     printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n",
-        (unsigned)info.manufacturer, (unsigned)info.part, (unsigned)info.revision);
+           info.manufacturer, info.part, info.revision);
     printf("pico-sdk: %s\n", info.sdk_version);
 }
 
