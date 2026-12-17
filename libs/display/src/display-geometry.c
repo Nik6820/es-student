@@ -6,8 +6,10 @@
 bool display_frect(const display_mif_t *display, uint16_t x, uint16_t y,
                    uint16_t width, uint16_t height, display_mif_color_t color)
 {
-    return display_contains(display, x, y, width, height) &&
-           display->fill(display->context, x, y, width, height, color);
+    if (!display_contains(display, x, y, width, height))
+        return false;
+
+    return display->fill(display->context, x, y, width, height, color);
 }
 
 bool display_pixel(const display_mif_t *display, uint16_t x, uint16_t y,

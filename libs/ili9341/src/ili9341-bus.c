@@ -43,9 +43,10 @@ bool ili9341_bus_write_command(const ili9341_bus_t *bus, uint8_t command,
 
     if (data == NULL || !ili9341_bus_begin_write(bus, command))
         return false;
-    bool ok = ili9341_bus_write_data(bus, data, size);
+
+    bool written = ili9341_bus_write_data(bus, data, size);
     ili9341_bus_end(bus);
-    return ok;
+    return written;
 }
 
 bool ili9341_bus_read_command(const ili9341_bus_t *bus, uint8_t command,
@@ -55,7 +56,7 @@ bool ili9341_bus_read_command(const ili9341_bus_t *bus, uint8_t command,
         return false;
 
     bus->dc->set(bus->dc->context, true);
-    bool ok = bus->spi->read(bus->spi->context, buffer, length) == length;
+    size_t received = bus->spi->read(bus->spi->context, buffer, length);
     ili9341_bus_end(bus);
-    return ok;
+    return received == length;
 }

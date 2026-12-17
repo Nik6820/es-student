@@ -11,58 +11,50 @@ pico_sdk_init()
 
 add_compile_options(-Wall)
 
+# libs лежит вне папки проекта: задаём отдельный каталог сборки.
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
+# 0 — вызовы секундомеров исключены, 1 — профилирование включено.
 target_compile_definitions(profiling PUBLIC
     PROFILING_ENABLED=1
 )
 
+# Железо прибора: SDK доступен только реализации platform.
 add_library(platform STATIC
     platform/platform.c
 )
-
 target_include_directories(platform PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
-
 target_link_libraries(platform PRIVATE
     pico_stdlib
-    systime
 )
 
+# Логика прибора: заголовки SDK сюда не передаются.
 add_library(logic STATIC
     logic/api/api.c
     logic/api/api-callbacks.c
-    logic/led-task/led-task.c
     logic/button-task/button-task.c
+    logic/led-task/led-task.c
     logic/pi-task/pi-task.c
 )
-
 target_include_directories(logic PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/logic
 )
-
 target_link_libraries(logic
-    PUBLIC  stdio_text_protocol
-    PRIVATE platform
-            profiling
-            logging
-            systime
-            device
+    PUBLIC stdio_text_protocol
+    PRIVATE platform systime profiling device
 )
 
 add_executable(${PROJECT_NAME}
     main.c
 )
-
 target_link_libraries(${PROJECT_NAME} PRIVATE
+    pico_stdlib
     platform
     logic
-    pico_stdlib
     profiling
     logging
-    device
-    systime
 )
 
 pico_enable_stdio_usb(${PROJECT_NAME} 1)

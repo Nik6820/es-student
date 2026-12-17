@@ -1,24 +1,16 @@
 #pragma once
 
 #include <stdbool.h>
-#include <stdint.h>
-
-
-typedef enum {
-    PLATFORM_BUTTON_LED,
-    PLATFORM_BUTTON_PERIOD,
-    PLATFORM_BUTTON_COUNT
-} platform_button_t;
 
 void platform_init(void);
 void platform_led_set(bool on);
+// true — заряд RC-цепи с GP22, false — разряд через резистор.
+void platform_charge_set(bool on);
+// Текущий уровень кнопки без подавления дребезга.
 bool platform_button_read(void);
-uint64_t platform_time_us(void);
 
+// Напряжение на входе АЦП GP26 в вольтах.
 float platform_voltage_read(void);
 
-/* Температура кристалла по встроенному датчику, градусы Цельсия */
+// Температура кристалла по встроенному датчику в градусах Цельсия.
 float platform_temp_read(void);
-
-/* 3,3 В на GP22 (on = true) или ноль — управление зарядом RC-цепи */
-void platform_charge_set(bool on);

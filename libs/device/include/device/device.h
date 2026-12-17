@@ -1,7 +1,9 @@
 #pragma once
+
 #include <stdint.h>
 
-typedef struct {
+typedef struct
+{
     const char *board;
     char serial[17];
     uint32_t manufacturer;

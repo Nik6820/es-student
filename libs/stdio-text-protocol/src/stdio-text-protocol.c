@@ -12,6 +12,8 @@ void stdio_text_protocol_init(void)
 {
     line_length = 0;
     line_overflow = false;
+    line[0] = '\0';
+    command = (command_t){0};
 }
 
 static const char *read_line(size_t capacity, bool *truncated)
@@ -115,6 +117,7 @@ static const command_t *read_command(bool keep_tail)
             }
         }
     }
+    // Переполненная строка из пробелов тоже должна быть отклонена.
     return command.name != NULL || command.truncated ? &command : NULL;
 }
 
