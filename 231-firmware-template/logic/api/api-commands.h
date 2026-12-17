@@ -1,15 +1,14 @@
 #pragma once
 
-// Внутренний заголовок: только для api.c и api-callbacks.c.
-#include "api/api.h"
+#include <stdint.h>
 
-typedef void (*api_callback_t)(const command_t *command);
+#include "api/api.h"
 
 typedef struct
 {
     const char *name;
     const char *help;
-    api_callback_t callback;
+    api_handler_t callback;
 } api_command_t;
 
 extern const api_command_t api_commands[];
